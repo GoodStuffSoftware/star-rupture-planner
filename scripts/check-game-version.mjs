@@ -82,7 +82,9 @@ async function steamBranches() {
     } else if (name === LIVE) {
       fail(`Steam response has no ${name} branch`)
     } else {
-      console.warn(`check-game-version: Steam response has no ${name} branch; checking ${LIVE} only`)
+      console.warn(
+        `check-game-version: Steam response has no ${name} branch; checking ${LIVE} only`,
+      )
     }
   }
   return out
