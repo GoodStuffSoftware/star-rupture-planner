@@ -7,7 +7,7 @@ Files downloaded from: https://github.com/flexsurfer/starrupture-planner (MIT Li
 ## URL Pattern
 
 ```
-https://raw.githubusercontent.com/flexsurfer/starrupture-planner/main/assets/game-data/{version}/{file}
+https://raw.githubusercontent.com/flexsurfer/starrupture-planner/main/game-data/{version}/{file}
 ```
 
 ## Versions
