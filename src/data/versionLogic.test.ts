@@ -58,9 +58,9 @@ describe('default version', () => {
     expect(pickDefaultVersion(ids.map(label))).toBe('update3')
   })
 
-  it('keeps update2_QoL as the shipped default', () => {
-    expect(DEFAULT_VERSION).toBe('update2_QoL')
-    expect(pickDefaultVersion(VERSIONS)).toBe('update2_QoL')
+  it('keeps update3 as the shipped default', () => {
+    expect(DEFAULT_VERSION).toBe('update3')
+    expect(pickDefaultVersion(VERSIONS)).toBe('update3')
   })
 })
 
@@ -317,6 +317,7 @@ describe('hidden versions', () => {
   it('lists only the live and test builds in the selector', () => {
     expect(selectableVersions(VERSIONS, DEFAULT_VERSION).map((v) => v.id)).toEqual([
       'update3_PTB',
+      'update3',
       'update2_QoL',
     ])
     expect(VERSIONS.filter((v) => v.hidden).map((v) => v.id)).toEqual(HIDDEN)
@@ -324,7 +325,7 @@ describe('hidden versions', () => {
 
   it('shows a hidden active version as the current choice, so the user can switch away', () => {
     const ids = selectableVersions(VERSIONS, 'update1').map((v) => v.id)
-    expect(ids).toEqual(['update3_PTB', 'update2_QoL', 'update1'])
+    expect(ids).toEqual(['update3_PTB', 'update3', 'update2_QoL', 'update1'])
   })
 
   it('lists a pipeline-written entry by default', () => {
