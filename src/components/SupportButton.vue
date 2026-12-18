@@ -28,6 +28,16 @@ onMounted(() => {
     history.replaceState(null, '', clean)
     open.value = true
     view.value = 'success'
+  } else if (params.has('tip')) {
+    // Drop only the tip param so refresh doesn't re-open the menu
+    params.delete('tip')
+    const query = params.toString()
+    history.replaceState(
+      null,
+      '',
+      window.location.pathname + (query ? `?${query}` : '') + window.location.hash,
+    )
+    void openModal()
   }
 })
 
