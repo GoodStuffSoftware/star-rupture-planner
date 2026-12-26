@@ -23,10 +23,10 @@ GameExtract --paks <dir> --usmap <file> --out <dir> --build <steam buildid> [--e
 | `--engine` | CUE4Parse `EGame` name. Default `GAME_UE5_6` (the game is UE 5.6.1; `GAME_UE5_5` and older throw a `VersionException`). |
 | `--allow-mismatch` | Experiments only. Turns the guard failures into warnings and writes the data anyway. Output of such a run must not be published. |
 
-Run (the machine has the SDK in `C:\Users\msant\.dotnet`, not on PATH):
+Run (the machine has the SDK in `%USERPROFILE%\.dotnet`, not on PATH):
 
 ```
-set DOTNET_ROOT=C:\Users\msant\.dotnet
+set DOTNET_ROOT=%USERPROFILE%\.dotnet
 dotnet run -c Release --project tools/game-extract -- --paks "<install>\StarRupture\Content\Paks" ^
   --usmap "<...>\5.6.1-127004+++Earth20+Neon-StarRupture-Client.usmap" --out extract-out --build 25646882
 ```
